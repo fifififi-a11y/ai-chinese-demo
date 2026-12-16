@@ -373,8 +373,10 @@ const renderBeforeV6=render;render=function(){initializeBooking();settleBookings
 <script src="level-one.js"></script>
 <script src="lesson-player.js"></script>
 <script src="family-center.js"></script>
+<script src="placement-guide.js"></script>
 <link rel="stylesheet" href="level-one.css">
 <link rel="stylesheet" href="responsive.css">
+<link rel="stylesheet" href="class-workspace.css">
 <script>
 const legacyGo=go;go=function(r){if(r==='courses')r='home';learning.lastLesson={l:selectedLevel,n:selectedLesson,w:selectedWeek};saveLearning();legacyGo(r)};
 const currentHash=location.hash.slice(1);if(learning.lastLesson){selectedLevel=learning.lastLesson.l;selectedLesson=learning.lastLesson.n;selectedWeek=learning.lastLesson.w}route=['welcome','onboarding','home','courses','profile','levels','resources','detail','preview','review','lesson-report','weekly-report','rewards','outline','assessment','placement','storybook','lesson-complete'].includes(currentHash)?currentHash:currentHash==='classroom'?'detail':profile.onboarded?'home':'welcome';if(!learning.lastLesson){selectedLesson=nextNumber();selectedWeek=weekOf(selectedLesson)};if(route==='courses')route='home';saveLearning();render();
