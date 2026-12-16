@@ -120,7 +120,7 @@ lessonDetail = function() {
     <p><strong>课堂示例：</strong>${esc(b.sentence)}</p>
     ${[['儿歌/朗读',x.reading],['笔画',x.strokes],['汉字书写',x.writing]].filter(([,v])=>v).map(([k,v])=>`<p><strong>${k}：</strong>${esc(v)}</p>`).join('')}
     <div class="row wrap"><button class="btn" data-v2="attend" ${access.allowed ? '' : 'disabled'}>${esc(access.label)}</button>
-    ${x.h5 ? `<a class="btn secondary" href="${esc(x.h5.url)}" target="_blank" rel="noopener noreferrer">打开 H5 教材</a>` : ''}
+    ${x.h5 ? '<span class="pill">课堂内含 H5 课件</span>' : ''}
     <button class="btn soft" data-v2="preview">课前预习</button>
     <button class="btn secondary" data-v2="revise" ${r.completed ? '' : 'disabled'}>课后测验</button></div></section>`);
 };
@@ -180,7 +180,7 @@ outline = function() {
         ${items.map(x=>`<details><summary>第 ${x.number} 课 · ${esc(x.title)} · ${esc(x.type)}</summary>
           <p>词汇：${esc(x.sourceVocabulary || '主题复习')}</p><p>知识点：${esc(x.knowledge || '—')}</p>
           <p>朗读：${esc(x.reading || '—')}；笔画：${esc(x.strokes || '—')}；书写：${esc(x.writing || '—')}</p>
-          ${x.h5 ? `<a href="${esc(x.h5.url)}" target="_blank" rel="noopener noreferrer">打开教材</a>` : ''}</details>`).join('')}</section>`;
+          ${x.h5 ? '<p>课堂内含 H5 课件</p>' : ''}</details>`).join('')}</section>`;
     }).join('')}</div>`);
 };
 
