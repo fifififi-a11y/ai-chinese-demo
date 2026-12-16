@@ -1,11 +1,12 @@
 /* 课堂工作区：课件、练习和白板共用教师与学生区域。 */
 const classroomBeforeWorkspace=classroom, launchBeforeWorkspace=launchClass;
-let workspaceMode11='practice', board11={ops:[],tool:'pen',color:'#453ba7',stroke:null};
+let workspaceMode11='practice', materialPick12=null, board11={ops:[],tool:'pen',color:'#453ba7',stroke:null};
 function currentMaterial11() {
-  return selectedLevel===1 ? levelOneData.lessons[selectedLesson-1]?.h5 : null;
+  const n=materialPick12??(selectedLevel===1?selectedLesson:null);
+  return n ? levelOneData.lessons[n-1]?.h5 : null;
 }
 launchClass=function() {
-  workspaceMode11=currentMaterial11()?'material':'practice';
+  materialPick12=null; workspaceMode11='material';
   board11={ops:[],tool:'pen',color:'#453ba7',stroke:null};
   return launchBeforeWorkspace();
 };
@@ -25,19 +26,28 @@ classroom=function() {
   const stage=tmp.content.querySelector('.lesson-stage');
   if(!stage) return html;
   const material=currentMaterial11(), b=lesson();
-  const safeUrl=material && /^https:\/\//i.test(material.url) ? material.url : null;
-  if(!safeUrl && workspaceMode11==='material') workspaceMode11='practice';
+  let safeUrl=null;
+  try {const u=new URL(material?.url);if(u.protocol==='https:'&&u.hostname==='ccs.51talkjr.com') safeUrl=u.href;} catch {}
   const workspace=document.createElement('section');
   workspace.className='class-workspace';
   workspace.innerHTML=`<div class="workspace-heading"><div><p class="eyebrow">师生互动大屏</p>
     <h2>${esc(b.title)}</h2></div><button class="btn secondary small" data-work11="fullscreen">全屏</button></div>
     <div class="workspace-tabs" role="group" aria-label="大屏内容">
-      ${safeUrl?'<button data-work11="material">互动课件</button>':''}
+      <button data-work11="material">原始互动课件</button>
       <button data-work11="practice">课堂练习</button><button data-work11="board">互动白板</button></div>
-    ${safeUrl?`<div data-work-panel11="material"><iframe class="workspace-frame" src="${esc(safeUrl)}"
-      title="${esc(material.title)}" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-presentation"
-      allow="microphone; camera; autoplay; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      <p class="workspace-note">课件无法显示时，可切换至课堂练习。</p></div>`:''}
+    <div data-work-panel11="material">
+      <label class="material-picker">选择原始课件
+        <select data-material12><option value="" ${!material?'selected':''}>请选择课件</option>
+        ${levelOneData.lessons.filter(x=>x.h5).map(x=>`<option value="${x.number}"
+          ${(materialPick12??(selectedLevel===1?selectedLesson:null))===x.number?'selected':''}>
+          第 ${x.number} 课 · ${esc(x.h5.title)}</option>`).join('')}</select></label>
+      ${safeUrl?`<iframe class="workspace-frame" src="${esc(safeUrl)}" title="${esc(material.title)}"
+        allow="microphone; camera; autoplay; fullscreen; storage-access" allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <p class="workspace-note">课件加载异常时，浏览器可能阻止跨站存储。
+        <a href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">打开原始课件</a>，或切换至课堂练习。</p>`:
+        '<p class="workspace-note">本课暂无关联的原始课件。可选择已有课件演示，或使用本课练习。</p>'}
+    </div>
     <div data-work-panel11="practice"></div>
     <div data-work-panel11="board">${boardMarkup11()}</div>`;
   stage.replaceWith(workspace);
@@ -117,3 +127,7 @@ function endBoardStroke11(e) {
 }
 window.addEventListener('pointerup',endBoardStroke11);
 window.addEventListener('pointercancel',endBoardStroke11);
+window.addEventListener('change',e=>{
+  if(!e.target.matches('[data-material12]')) return;
+  materialPick12=e.target.value?Number(e.target.value):null; render();
+});
