@@ -1,0 +1,42 @@
+.placement-guide .card{display:grid;gap:16px}
+.placement-guide-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.placement-guide-steps article{background:var(--lav);border-radius:14px;padding:14px}
+.placement-guide-steps p{font-size:14px;color:var(--muted);margin-top:4px}
+.placement-bands{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}
+.placement-bands span{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;color:var(--muted)}
+.placement-bands .current{background:var(--purple);color:white;border-color:var(--purple)}
+.placement-bands .passed{background:#e1f5ef;color:#267c64;border-color:#b3e5d8}
+.class-workspace{min-width:0;background:#292c50;border:1px solid #ffffff20;border-radius:22px;padding:clamp(12px,2vw,24px);display:grid;align-content:start;gap:14px}
+.workspace-heading,.workspace-tabs,.board-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.workspace-heading{justify-content:space-between}
+.workspace-heading .eyebrow{margin-bottom:2px;color:#bcb0ff;letter-spacing:1px}
+.workspace-heading h2{font-size:clamp(18px,2vw,25px);color:#eeeaff}
+.workspace-heading .btn{background:#ffffff13;color:#eeeaff;border-color:#ffffff35}
+.workspace-tabs button,.board-tools button{background:#ffffff12;border:1px solid #ffffff26;border-radius:10px;color:#eeeaff;padding:8px 13px;min-height:40px}
+.workspace-tabs button[aria-pressed=true],.board-tools button[aria-pressed=true]{background:#7864d1;border-color:#a89af2;color:white}
+.class-workspace [hidden]{display:none!important}
+.workspace-frame{display:block;width:100%;height:clamp(370px,54vw,72vh);border:0;border-radius:14px;background:#222545}
+.workspace-note{font-size:13px;color:#c2c0dc;margin-top:8px}
+.class-workspace .lesson-stage{min-height:440px}
+.class-workspace:fullscreen{overflow:auto;border-radius:0;background:#242747}
+.classroom:fullscreen{overflow:auto}
+.class-workspace:fullscreen .workspace-frame{height:75vh}
+.board-tools{margin-bottom:10px}
+.board-tools .board-color{width:32px;height:32px;min-height:32px;padding:0;border-radius:50%;background:var(--pen);border:2px solid #ffffff70}
+.board-tools .board-color[aria-pressed=true]{outline:2px solid white;outline-offset:2px;background:var(--pen)}
+.board-surface{background:#fff;border-radius:14px;overflow:hidden;background-image:linear-gradient(#e7e8f2 1px,transparent 1px),linear-gradient(90deg,#e7e8f2 1px,transparent 1px);background-size:24px 24px}
+.board-surface canvas{display:block;width:100%;height:auto;aspect-ratio:5/3;touch-action:none;cursor:crosshair}
+.classroom:not([data-workspace-mode=practice]) .lesson-controls .primary{display:none}
+.classroom .teacher-column{min-width:0}
+@media(min-width:761px) and (max-width:1100px){
+  .classroom .class-layout{grid-template-columns:minmax(0,1fr) 170px}
+}
+@media(max-width:760px){
+  .placement-guide-steps{grid-template-columns:1fr}
+  .classroom .class-layout{display:flex;flex-direction:column}
+  .classroom .teacher-column{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto;order:-1}
+  .classroom .teacher-column .video-tile{min-height:120px}
+  .class-workspace{padding:12px;border-radius:15px}
+  .workspace-frame{height:55vh;min-height:300px}
+  .class-workspace .lesson-stage{min-height:340px}
+}
